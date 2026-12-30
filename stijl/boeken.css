@@ -1,0 +1,93 @@
+/* Het boekpaneel: rechts op een breed scherm, van onderaf op een telefoon. */
+#paneel{position:fixed;z-index:40;top:0;right:0;bottom:0;width:min(480px,100vw);display:grid;grid-template-rows:auto 1fr auto;background:rgba(20,18,16,.93);backdrop-filter:blur(18px);box-shadow:-1px 0 0 var(--lijn),-30px 0 80px rgba(0,0,0,.4);transform:translateX(102%);transition:transform .9s var(--glad)}
+#paneel.open{transform:none}
+#paneel>header{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--a4);padding:max(28px,env(safe-area-inset-top)) var(--a5) var(--a4)}
+#paneel>header>div{display:grid;gap:var(--a2)}
+#paneel h2{font-size:clamp(1.7rem,1.3rem + 1vw,2.2rem);line-height:1.1}
+#paneel .inhoud{overflow-y:auto;overscroll-behavior:contain;padding:var(--a3) var(--a5) var(--a5);display:grid;gap:var(--a4);align-content:start;scrollbar-width:thin}
+#paneel>footer{display:flex;flex-wrap:wrap;gap:var(--a3);padding:var(--a4) var(--a5) max(28px,env(safe-area-inset-bottom));border-top:1px solid var(--lijn)}
+#paneel>footer .knop{flex:1 1 auto}
+#paneel>footer:empty{display:none}
+.vraagregel{font-size:1.15rem;font-weight:300}
+.gekozen{font-size:1.05rem;color:var(--messing2)}
+.fout{font-size:14px;color:var(--fout);min-height:0}.fout:empty{display:none}
+.slot{color:var(--zacht);font-size:1.05rem}
+
+/* Aankomst en vertrek naast elkaar */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:var(--a3)}
+.duo p{display:grid;gap:4px;padding:14px 16px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--lijn)}
+.duo span{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--stil)}.duo strong{font-weight:400;font-size:15px}
+
+/* Kalender */
+.kalender{display:grid;gap:var(--a3);padding:var(--a3);border-radius:14px;box-shadow:inset 0 0 0 1px var(--lijn)}
+.kalender .maand{display:flex;align-items:center;justify-content:space-between}
+.kalender .maand p{font-size:15px;font-weight:500;letter-spacing:.06em;text-transform:capitalize}
+.kalender .maand .rond{width:44px;height:44px}
+.kalender .week,.kalender .rooster{display:grid;grid-template-columns:repeat(7,1fr)}
+.kalender .week span{text-align:center;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--stil);padding-bottom:6px}
+.dag{position:relative;aspect-ratio:1;min-height:44px;font-size:15px;border-radius:50%;z-index:0;transition:color .3s var(--rustig),transform .4s var(--glad)}
+.dag::before{content:"";position:absolute;inset:3px;border-radius:50%;z-index:-1;background:transparent;transition:background-color .35s var(--rustig),box-shadow .35s var(--rustig)}
+.dag:disabled{color:#6d655b;cursor:default}
+.dag.tussen::after,.dag.heeft::after,.dag.einde::after{content:"";position:absolute;top:3px;bottom:3px;left:0;right:0;z-index:-2;background:rgba(201,162,100,.2)}
+.dag.heeft::after{left:50%}.dag.einde::after{right:50%}
+.dag.begin,.dag.einde{color:#1a1612;font-weight:600}.dag.begin::before,.dag.einde::before{background:var(--messing2)}
+.dag:active{transform:scale(.9)}
+@media (hover:hover){.dag:not(:disabled):not(.begin):not(.einde):hover::before{box-shadow:inset 0 0 0 1px var(--messing2)}}
+
+/* Tellers */
+.teller{display:flex;align-items:center;justify-content:space-between;gap:var(--a4);padding:10px 0;border-bottom:1px solid var(--lijn)}
+.teller .label{font-size:15px}
+.teller .stuur{display:flex;align-items:center;gap:var(--a3)}
+.teller output{min-width:3.2ch;text-align:center;font-size:1.25rem;font-weight:300;font-variant-numeric:tabular-nums}
+.teller .rond{width:44px;height:44px;font-size:20px;font-weight:300;line-height:1}
+
+/* Kamerkaarten */
+.kaarten{display:grid;gap:var(--a3)}
+.odakaart{display:grid;grid-template-columns:132px 1fr;gap:var(--a3);text-align:left;padding:10px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--lijn);transition:box-shadow .4s var(--rustig),transform .5s var(--glad),background-color .4s var(--rustig)}
+.odakaart .beeld{position:relative;border-radius:8px;overflow:hidden;align-self:stretch;min-height:118px;background:var(--grond3)}
+.odakaart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--glad)}
+.odakaart em{position:absolute;left:6px;bottom:6px;font-style:normal;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 7px;border-radius:999px;background:rgba(14,12,11,.7)}
+.odakaart .tekst{display:grid;gap:4px;align-content:start;padding:4px 6px 4px 0;font-size:14px;color:var(--zacht)}
+.odakaart strong{font-size:1.1rem;font-weight:350;color:var(--inkt)}
+.odakaart .kicker{font-size:11px}
+.odakaart .past{font-size:12px;font-weight:600;color:var(--messing2)}.odakaart .past.meer{color:var(--zacht);font-weight:400}
+.odakaart .zie{margin-top:4px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--inkt)}
+.odakaart .zie::after{content:"";display:inline-block;width:22px;height:1px;margin-left:10px;vertical-align:middle;background:var(--messing2);transform-origin:left;transition:transform .5s var(--glad)}
+.odakaart.gekozen{box-shadow:inset 0 0 0 1px var(--messing)}
+.odakaart:active{transform:scale(.985)}
+@media (hover:hover){.odakaart:hover{box-shadow:inset 0 0 0 1px var(--messing2);background:rgba(244,238,228,.03)}.odakaart:hover img{transform:scale(1.06)}.odakaart:hover .zie::after{transform:scaleX(1.7)}}
+
+/* Formulier */
+#paneel form{display:grid;gap:var(--a4)}
+.veld{display:grid;gap:6px}
+.veld label{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--stil)}
+.veld input,.veld textarea{width:100%;min-height:52px;padding:14px 16px;border:0;border-radius:10px;background:rgba(244,238,228,.05);box-shadow:inset 0 0 0 1px var(--lijn);font-size:16px;resize:vertical;transition:box-shadow .35s var(--rustig),background-color .35s var(--rustig)}
+.veld input:hover,.veld textarea:hover{box-shadow:inset 0 0 0 1px var(--lijn2)}
+.veld input:focus-visible,.veld textarea:focus-visible{outline:none;box-shadow:inset 0 0 0 1.5px var(--messing2);background:rgba(244,238,228,.08)}
+.veld [aria-invalid=true]{box-shadow:inset 0 0 0 1.5px var(--fout)}
+.vink{position:relative}
+.vink input{position:absolute;opacity:0;width:28px;height:28px;margin:0;left:0;top:0}
+.vink label{display:grid;grid-template-columns:28px 1fr;gap:var(--a3);font-size:14px;line-height:1.5;color:var(--zacht);cursor:pointer;min-height:44px;align-items:start}
+.vink i{width:28px;height:28px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--lijn2);position:relative;transition:background-color .35s var(--rustig),box-shadow .35s var(--rustig)}
+.vink i::after{content:"";position:absolute;left:9px;top:5px;width:8px;height:14px;border:solid #1a1612;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .45s var(--glad)}
+.vink input:checked+label i{background:var(--messing2);box-shadow:none}.vink input:checked+label i::after{transform:rotate(45deg) scale(1)}
+.vink input:focus-visible+label i{outline:2px solid var(--messing2);outline-offset:3px}
+
+/* Overzicht */
+.ozet{margin:0;display:grid}
+.ozet .rij{display:grid;grid-template-columns:1fr auto;gap:4px var(--a3);padding:14px 0;border-bottom:1px solid var(--lijn)}
+.ozet dt{grid-column:1/-1;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--stil)}
+.ozet dd{margin:0;display:grid;gap:2px;overflow-wrap:anywhere}.ozet dd span+span{color:var(--zacht);font-size:15px}
+.ozet .tekstknop{align-self:start;min-height:44px}
+
+/* Telefoon: het paneel komt van onderaf. Tijdens het tonen van een kamer blijft alleen een smalle strook staan */
+@media (max-width:760px){
+  #paneel{width:100vw;top:0;transform:translateY(102%);box-shadow:none}
+  #paneel>header{padding:max(20px,env(safe-area-inset-top)) var(--rand) var(--a3)}
+  #paneel .inhoud{padding:var(--a3) var(--rand) var(--a4)}
+  #paneel>footer{padding:var(--a3) var(--rand) max(18px,env(safe-area-inset-bottom))}
+  #paneel.kort{top:auto;max-height:52vh;border-radius:18px 18px 0 0;box-shadow:0 -1px 0 var(--lijn),0 -30px 60px rgba(0,0,0,.45)}
+  #paneel.kort>header{padding-top:20px}
+  .boek #merk{top:max(16px,env(safe-area-inset-top));bottom:auto}
+  .odakaart{grid-template-columns:104px 1fr}
+}
