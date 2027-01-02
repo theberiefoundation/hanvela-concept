@@ -4,146 +4,160 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hanvela Otel &amp; Restaurant | Kayseri</title>
-<meta name="description" content="Kayseri, Melikgazi'de Hatıroğlu Parkı'nın karşısında taş bir avlunun çevresinde Hanvela Otel &amp; Restaurant. Oteli 3B olarak gezin.">
+<meta name="description" content="">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#171513">
-<link rel="alternate" hreflang="tr" href="?dil=tr">
-<link rel="alternate" hreflang="en" href="?dil=en">
-<link rel="alternate" hreflang="x-default" href="./">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Hanvela Otel &amp; Restaurant (konsept)">
-<meta property="og:description" content="Hatıroğlu Parkı'nın karşısında, taş bir avlunun çevresinde.">
-<meta property="og:image" content="https://theberiefoundation.github.io/hanvela-concept/beelden/deelbeeld.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171513'/%3E%3Cpath d='M8 25V15a8 8 0 0 1 16 0v10M13 25v-8a3 3 0 0 1 6 0v8M5 25h22' stroke='%23c9a264' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="stijl/basis.css">
-<link rel="stylesheet" href="stijl/pagina.css">
-<link rel="stylesheet" href="stijl/boeken.css">
-<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
-<script type="application/ld+json" id="gegevens-hotel"></script>
+<meta property="og:type" content="website"><meta property="og:title" content="Hanvela Otel &amp; Restaurant (konsept)"><meta property="og:description" content="Örnek görsel · Illustrative example"><meta property="og:image" content="https://theberiefoundation.github.io/hanvela-concept/beelden/deelbeeld.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="theme-color" content="#161513">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161513'/%3E%3Cpath d='M8 25V15a8 8 0 0 1 16 0v10M13 25v-8a3 3 0 0 1 6 0v8M5 25h22' stroke='%23e3b777' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="stijl.css">
 </head>
-<body class="laadt avond">
-<a class="spring" href="#inhoud" data-t="spring">İçeriğe geçin</a>
+<body>
+<a class="spring" href="#otel" data-t="spring"></a>
 
-<div id="toneel" aria-hidden="true">
-  <picture id="voorblad"><source media="(max-aspect-ratio: 85/100)" srcset="beelden/voorblad-smal.jpg"><img src="beelden/voorblad.jpg" alt="" decoding="async"></picture>
-  <div id="stil"><img alt=""><img alt=""></div>
-  <canvas id="doek" tabindex="-1"></canvas>
-  <canvas id="overgang" hidden></canvas>
-  <div id="waas"></div>
-</div>
-
-<i id="bezig" aria-hidden="true"></i>
-
-<div id="laden" role="status" aria-live="polite">
-  <p class="merk"><span class="merknaam">Hanvela</span><span class="merkonder">Otel &amp; Restaurant</span></p>
-  <div class="lijn"><i></i></div>
-  <span class="uit" data-t="laden">Yükleniyor</span>
-</div>
-
-<header id="balk">
-  <a class="naam" href="#acilis" aria-label="Hanvela"><span>Hanvela</span></a>
-  <nav data-t-aria="nav.label">
-    <a href="#otel" data-t="nav.otel"></a><a href="#odalar" data-t="nav.odalar"></a><a href="#restoran" data-t="nav.restoran"></a><a href="#cevre" data-t="nav.cevre"></a><a href="#ulasim" data-t="nav.ulasim"></a>
+<header id="kop">
+  <a class="merk" href="#top" aria-label="Hanvela Otel &amp; Restaurant"><strong>Hanvela</strong><span>Otel &amp; Restaurant</span></a>
+  <nav id="nav" data-t-label="nav.label">
+    <a href="#odalar" data-t="nav.odalar"></a><a href="#restoran" data-t="nav.restoran"></a><a href="#avlu" data-t="nav.avlu"></a><a href="#konum" data-t="nav.konum"></a><a href="#sorular" data-t="nav.sorular"></a>
+    <div class="taal" role="group" data-t-label="dil"><button type="button" data-taal="tr" lang="tr">Türkçe</button><button type="button" data-taal="en" lang="en">English</button></div>
   </nav>
-  <div class="rechts">
-    <div class="keuze" id="licht" role="group" data-t-aria="licht.label"><button type="button" data-licht="0" data-t="licht.dag"></button><button type="button" data-licht="1" data-t="licht.avond"></button></div>
-    <div class="keuze" id="taal" role="group" data-t-aria="taal.label"><button type="button" data-taal="tr" lang="tr">TR</button><button type="button" data-taal="en" lang="en">EN</button></div>
+  <div class="kop-rechts">
+    <div class="taal" role="group" data-t-label="dil"><button type="button" data-taal="tr" lang="tr">TR</button><button type="button" data-taal="en" lang="en">EN</button></div>
+    <button class="knop vol klein" type="button" data-boek data-t="boek"></button>
+    <button id="menuknop" class="rond" type="button" aria-expanded="false" aria-controls="nav" data-t-label="menu"></button>
   </div>
 </header>
 
-<main id="inhoud" tabindex="-1">
-  <section id="acilis" class="deel hero" data-beeld="hero">
-    <div class="blok">
-      <p class="kicker" data-t="hero.kicker"></p>
-      <h1 class="merk"><span class="merknaam">Hanvela</span><span class="merkonder">Otel &amp; Restaurant</span></h1>
-      <p class="lead" data-t="hero.regel"></p>
-      <div class="knoppen"><a class="knop vol" href="#/tur" data-t="hero.tur"></a><a class="knop lijn" href="#/rezervasyon" data-t="boek"></a></div>
+<main>
+<section id="top" class="reis">
+  <div class="reis-vast">
+    <canvas id="doek" aria-hidden="true"></canvas>
+    <div class="reis-tekst">
+      <p class="reis-naam" data-t="hero.naam"></p>
+      <h1 data-t="hero.t"></h1>
+      <p class="reis-p" data-t="hero.p"></p>
+      <div class="rij"><button class="knop licht" type="button" data-boek data-t="hero.boek"></button><a class="lijn-link op-donker" href="#odalar"><span data-t="hero.odalar"></span></a></div>
     </div>
-    <p class="kaydir" aria-hidden="true"><span data-t="hero.kaydir"></span><i></i></p>
-  </section>
+    <p class="reis-slot" data-t="hero.slot"></p>
+    <span class="ornek" data-t="ornek"></span>
+  </div>
+</section>
 
-  <section id="otel" class="deel rechts" data-beeld="bogen"><div class="blok"><p class="kicker" data-t="otel2.k"></p><h2 data-t="otel2.t"></h2><p data-t="otel2.p"></p></div></section>
-  <section class="deel" data-beeld="gevel"><div class="blok"><p class="kicker" data-t="otel1.k"></p><h2 data-t="otel1.t"></h2><p data-t="otel1.p"></p></div></section>
-  <section class="deel rechts" data-beeld="hof"><div class="blok"><p class="kicker" data-t="otel3.k"></p><h2 data-t="otel3.t"></h2><p data-t="otel3.p"></p></div></section>
-  <section class="deel" data-beeld="achter"><div class="blok"><p class="kicker" data-t="otel4.k"></p><h2 data-t="otel4.t"></h2><p data-t="otel4.p"></p></div></section>
-  <section class="deel rechts" data-beeld="ligging"><div class="blok"><p class="kicker" data-t="otel5.k"></p><h2 data-t="otel5.t"></h2><p data-t="otel5.p"></p></div></section>
+<section id="otel" class="blok">
+  <div class="binnen twee">
+    <div data-op>
+      <p class="kop-klein" data-t="otel.k"></p>
+      <h2 data-t="otel.t"></h2>
+      <p class="groot" data-t="otel.p1"></p>
+      <p data-t="otel.p2"></p>
+    </div>
+    <figure class="boog" data-op><img src="beelden/k/gevel-2.webp" srcset="beelden/k/gevel-2.webp 900w, beelden/gevel-2.webp 1920w" sizes="(min-width:900px) 40vw, 90vw" width="1920" height="1200" alt="" loading="lazy"><span class="ornek" data-t="ornek"></span></figure>
+  </div>
+</section>
 
-  <section id="tur" class="deel" data-beeld="deur">
-    <div class="blok"><p class="kicker" data-t="tur.k"></p><h2 data-t="tur.t"></h2><p data-t="tur.p"></p><p class="klein" data-t="tur.not"></p>
-      <div class="knoppen"><a class="knop vol" href="#/tur" data-t="tur.knop"></a></div></div>
-  </section>
+<section id="odalar" class="blok">
+  <div class="binnen">
+    <div class="blok-kop" data-op><p class="kop-klein" data-t="odalar.k"></p><h2 data-t="odalar.t"></h2><p data-t="odalar.p"></p></div>
+    <div id="kamers" class="kamers"></div>
+  </div>
+</section>
 
-  <div id="odalar"></div>
+<section id="restoran" class="venster">
+  <div class="venster-vast">
+    <h2 class="venster-titel" data-t="restoran.k"></h2>
+    <div class="venster-beeld"><img src="beelden/k/restaurant-3.webp" srcset="beelden/k/restaurant-3.webp 900w, beelden/restaurant-3.webp 1920w" sizes="100vw" width="1920" height="1200" alt="" loading="lazy"></div>
+    <div class="venster-tekst">
+      <h3 data-t="restoran.t"></h3>
+      <p data-t="restoran.p"></p>
+      <button class="knop licht" type="button" data-ruimte="restoran" data-t="restoran.knop"></button>
+    </div>
+    <span class="ornek" data-t="ornek"></span>
+  </div>
+</section>
 
-  <section id="restoran" class="deel" data-ruimte="restaurant" data-stand="0" data-sleutel="restoran">
-    <div class="blok"><p class="kicker" data-t="restoran.k"></p><h2 data-t="restoran.t"></h2><p data-t="restoran.p"></p><p class="feit" id="restoranSaat" hidden></p>
-      <div class="knoppen"><a class="knop vol" href="#/masa" data-t="restoran.knop"></a></div></div>
-  </section>
+<section id="ic" class="blok">
+  <div class="binnen">
+    <div class="blok-kop" data-op><p class="kop-klein" data-t="ic.k"></p><h2 data-t="ic.t"></h2><p data-t="ic.p"></p></div>
+    <div id="ruimtes" class="ruimtes"></div>
+  </div>
+</section>
 
-  <section id="avlu" class="deel rechts" data-beeld="hofvloer" data-blik><div class="blok"><p class="kicker" data-t="avlu.k"></p><h2 data-t="avlu.t"></h2><p data-t="avlu.p"></p></div></section>
+<section id="avlu" class="breed">
+  <img src="beelden/k/hof-1.webp" srcset="beelden/k/hof-1.webp 900w, beelden/hof-1.webp 1920w" sizes="100vw" width="1920" height="1200" alt="" loading="lazy">
+  <div class="breed-tekst" data-op>
+    <p class="kop-klein" data-t="avlu.k"></p>
+    <h2 data-t="avlu.t"></h2>
+    <p data-t="avlu.p"></p>
+    <button class="knop licht" type="button" data-ruimte="avlu" data-t="avlu.knop"></button>
+  </div>
+  <span class="ornek" data-t="ornek"></span>
+</section>
 
-  <div id="extra"></div>
+<section id="konum" class="blok">
+  <div class="binnen twee boven">
+    <div data-op>
+      <p class="kop-klein" data-t="konum.k"></p>
+      <h2 data-t="konum.t"></h2>
+      <address id="adres"></address>
+      <a class="knop rand" id="kaart" target="_blank" rel="noopener"><span data-t="konum.knop"></span></a>
+      <div class="erisim"><h3 data-t="erisim.t"></h3><p data-t="erisim.p"></p></div>
+    </div>
+    <div data-op>
+      <h3 class="lijst-kop" data-t="konum.cevre"></h3>
+      <ul id="omgeving" class="lijst"></ul>
+      <p class="klein" data-t="konum.p"></p>
+    </div>
+  </div>
+</section>
 
-  <section id="cevre" class="deel" data-beeld="boven">
-    <div class="blok breed"><p class="kicker" data-t="cevre.k"></p><h2 data-t="cevre.t"></h2><ul class="lijst" id="cevreLijst"></ul><p class="klein" data-t="cevre.p"></p></div>
-  </section>
+<section id="sorular" class="blok smal">
+  <div class="binnen">
+    <div class="blok-kop" data-op><p class="kop-klein" data-t="sss.k"></p><h2 data-t="sss.t"></h2></div>
+    <div id="sss" class="sss"></div>
+  </div>
+</section>
 
-  <section id="ulasim" class="deel rechts" data-beeld="kaart">
-    <div class="blok"><p class="kicker" data-t="ulasim.k"></p><h2 data-t="ulasim.t"></h2><address id="adres"></address>
-      <div class="knoppen"><a class="knop vol" id="route" target="_blank" rel="noopener noreferrer" data-t="ulasim.knop"></a></div>
-      <p class="klein"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" data-t="osm"></a></p></div>
-  </section>
-
-  <section id="erisim" class="deel" data-beeld="helling"><div class="blok"><p class="kicker" data-t="erisim.k"></p><h2 data-t="erisim.t"></h2><p data-t="erisim.p"></p></div></section>
-
-  <section id="galeri" class="vlak">
-    <div class="kop"><p class="kicker" data-t="galeri.k"></p><h2 data-t="galeri.t"></h2><p data-t="galeri.p"></p></div>
-    <div class="strook" id="strook" tabindex="0" role="group" data-t-aria="galeri.label"></div>
-    <div class="strookKnoppen"><button type="button" class="rond" id="galGeri" data-t-aria="galeri.geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><p id="galTel"></p><button type="button" class="rond" id="galIleri" data-t-aria="galeri.ileri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
-  </section>
-
-  <section id="sss" class="vlak licht">
-    <div class="kop"><p class="kicker" data-t="sss.k"></p><h2 data-t="sss.t"></h2></div>
-    <div class="vragen" id="vragen"></div>
-  </section>
+<section id="tur" class="tur">
+  <div class="binnen twee">
+    <div data-op>
+      <p class="kop-klein" data-t="tur.k"></p>
+      <h2 data-t="tur.t"></h2>
+      <p data-t="tur.p"></p>
+      <button class="knop licht" type="button" data-tur><span data-t="tur.knop"></span></button>
+    </div>
+    <figure class="boog" data-op><img src="beelden/k/gevel-0.webp" srcset="beelden/k/gevel-0.webp 900w, beelden/gevel-0.webp 1920w" sizes="(min-width:900px) 40vw, 90vw" width="1920" height="1200" alt="" loading="lazy"><span class="ornek" data-t="ornek"></span></figure>
+  </div>
+</section>
 </main>
 
 <footer id="voet">
-  <p class="merk"><span class="merknaam">Hanvela</span><span class="merkonder">Otel &amp; Restaurant</span></p>
-  <div class="kolommen">
-    <div><h3 data-t="voet.adres"></h3><address id="voetAdres"></address></div>
-    <div><h3 data-t="voet.iletisim"></h3><div id="voetContact"></div></div>
-    <div class="eind"><button type="button" class="tekstknop" id="gizlilikKnop" data-t="voet.gizlilik"></button>
-      <a class="tekstknop" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" data-t="osm"></a><p id="maker" hidden></p></div>
+  <div class="binnen voet">
+    <div><p class="merk groot"><strong>Hanvela</strong><span>Otel &amp; Restaurant</span></p></div>
+    <div><h3 data-t="voet.adres"></h3><address id="adres2"></address></div>
+    <div><h3 data-t="voet.iletisim"></h3><p data-t="voet.bilgi"></p><button class="lijn-link op-donker" type="button" data-boek><span data-t="hero.boek"></span></button></div>
+    <div><h3 data-t="voet.gizlilik"></h3><p data-t="gizlilik.p"></p></div>
   </div>
+  <div class="binnen voet-onder"><p data-t="voet.not"></p><p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" data-t="osm"></a></p></div>
 </footer>
 
-<p id="merk"><span id="merkOrnek" data-t="ornek" hidden></span><a id="merkOsm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" data-t="osm"></a></p>
-<a id="boek" class="knop vol" href="#/rezervasyon" data-t="boek"></a>
-<div id="pin" hidden><i></i><span data-t="ulasim.pin"></span></div>
-
-<div id="turUi" hidden>
-  <div class="vooruit"><i id="turLijn"></i></div>
-  <div class="waar"><p id="turTel"></p><p id="turNaam" aria-live="polite"></p><p class="tip" data-t="tur.bak"></p></div>
-  <a class="knop lijn klein" id="turBitir" href="#" data-t="tur.bitir"></a>
-  <div class="stappen"><button type="button" class="rond" id="turGeri" data-t-aria="tur.geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="rond" id="turIleri" data-t-aria="tur.ileri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button><button type="button" class="knop lijn klein" id="turOto" aria-pressed="false" data-t-aria="tur.oto"><i class="ico"><svg class="speel" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="pauze" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5h3.4v13H7zM13.6 5.5H17v13h-3.4z"/></svg></i><span data-t="tur.oto"></span></button></div>
-  <button type="button" id="stip" hidden><i></i><span></span></button>
+<div id="blad" class="blad" role="dialog" aria-modal="true" aria-labelledby="blad-titel" hidden>
+  <div class="blad-toneel" id="toneel"></div>
+  <div class="blad-paneel">
+    <div class="blad-kop"><div><h2 id="blad-titel"></h2><p id="blad-stap"></p></div><button class="rond" type="button" id="blad-sluit" data-t-label="kapat"></button></div>
+    <div class="blad-voortgang" aria-hidden="true"><i id="blad-balk"></i></div>
+    <div class="blad-inhoud" id="blad-inhoud"></div>
+    <div class="blad-voet" id="blad-voet"></div>
+  </div>
 </div>
 
-<div id="kijkUi" hidden>
-  <div class="waar"><p class="kicker" id="kijkKisi"></p><p id="kijkNaam"></p><p class="tip" data-t="tur.bak"></p></div>
-  <div class="knoppen"><a class="knop vol" id="kijkSec" data-t="oda.sec"></a><button type="button" class="knop lijn" id="kijkAci" data-t="kijk.aci"></button><a class="knop lijn" id="kijkGeri" href="#" data-t="kijk.geri"></a></div>
+<div id="turblad" class="turblad" role="dialog" aria-modal="true" data-t-label="tur.t" hidden>
+  <div class="turblad-kop"><span class="merk"><strong>Hanvela</strong><span data-t="tur.k"></span></span><button class="knop rand-licht klein" type="button" id="tur-sluit"><span data-t="tur.bitir"></span></button></div>
+  <div id="tur-doos"></div>
 </div>
 
-<aside id="paneel" hidden aria-labelledby="paneelTitel" role="dialog" aria-modal="false">
-  <header><div><p class="kicker" id="paneelAdim"></p><h2 id="paneelTitel" tabindex="-1"></h2></div><button type="button" class="rond" id="paneelSluit" data-t-aria="b.sluit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
-  <div class="inhoud" id="paneelInhoud"></div>
-  <footer id="paneelVoet"></footer>
-</aside>
-
-<dialog id="gizlilik" aria-labelledby="gizlilikT"><h2 id="gizlilikT" data-t="gizlilik.t"></h2><p data-t="gizlilik.p"></p><form method="dialog"><button class="knop vol" data-t="kapat"></button></form></dialog>
-
-<noscript><p class="geenjs">Bu sayfayı görmek için JavaScript'i açın. Please enable JavaScript to view this page.</p></noscript>
-<script type="module" src="code/pagina.js"></script>
+<noscript><p class="geenjs">Bu site için JavaScript gerekir. This site needs JavaScript.</p></noscript>
+<script src="code/gegevens.js"></script>
+<script src="code/tr.js"></script>
+<script src="code/en.js"></script>
+<script src="code/site.js"></script>
 </body>
 </html>
